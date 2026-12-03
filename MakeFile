@@ -1,1 +1,23 @@
+CXX := g++
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Iinclude
+LDFLAGS := -pthread
 
+TARGET := bin/packet_router
+SRCS := src/main.cpp src/capture.cpp src/parser.cpp src/router.cpp src/telemetry.cpp
+OBJS := $(SRCS:.cpp=.o)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS) | bin
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJS) $(LDFLAGS)
+
+bin:
+	mkdir -p bin
+
+src/%.o: src/%.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(OBJS) $(TARGET) bin
+
+.PHONY: all clean
